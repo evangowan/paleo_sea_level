@@ -1,0 +1,3 @@
+Barbados-Schellmann_Radtke.ods	S-R	(South Barbados transect)	(South Transect)
+Barbados-Schellmann_Radtke_uplift.ods	S-R_uplift	(South Barbados transect, 0.29 mm/yr uplift correction)	(S. Transect - 0.29 mm/yr)
+Barbados-WALIS.ods	WALIS	(WALIS dataset)	(WALIS)

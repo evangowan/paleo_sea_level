@@ -1,1 +1,4 @@
 Barbados	Lesser_Antilles	Barbados		
+Barbados_S-R	Lesser_Antilles	Barbados	Barbados (South Barbados transect)	Barbados (South Transect)
+Barbados_S-R_uplift	Lesser_Antilles	Barbados	Barbados (South Barbados transect, 0.29 mm/yr uplift correction)	Barbados (S. Transect - 0.29 mm/yr)
+Barbados_WALIS	Lesser_Antilles	Barbados	Barbados (WALIS dataset)	Barbados (WALIS)

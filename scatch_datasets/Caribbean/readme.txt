@@ -1,0 +1,4 @@
+Barbados.ods - this contains uplift corrected sea level indicators from cores just south of Barbados.
+Barbados-WALIS.ods - This is all of the WALIS data, which spans MIS 5a to 7. The elevations are not corrected for uplift.
+Barbados-Schellmann_Radtke.ods - This data is from the southern Barbados transect, where the uplift rate is considered to be relatively constance through the past 200,000 years. I used the ESR age average in the spreadsheet, and divided the error by two to make it 1-sigma. The only exception is for the Holocene terrace, which I used the TIMS age for. Some terraces only have minimum ages, and I have not included those. To create sea level indicators, is used the Chutcharavan and Dutton report of the reef crest having a paleowater depth of < 5 m
+Barbados-Schellmann_Radtke_uplift.ods - this corrects for tectonics using an uplift rate of 0.29 mm/yr, which seems more reasonable than the higher rate also used in Schellmann and Radtke (2004)

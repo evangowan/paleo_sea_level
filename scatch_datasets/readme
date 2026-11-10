@@ -15,3 +15,5 @@ Provided that the file lists are there, it will move everything, and include the
 By default, Python's csv module outputs with Windows line carriages. You must download dos2unix before running the script, otherwise the plot scripts will not work.
 
 I have the points_inside.sh script set up under the assumption that QGIS is installed using Flatpak. Edit the line in the top of the file if this is not the case.
+
+Note, I have found that recent versions of Pandas (as of November 2026) will cause a crash in the program if a column has no values in it. Replace the empty values with a dash and it works.

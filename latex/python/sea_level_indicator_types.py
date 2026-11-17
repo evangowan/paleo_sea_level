@@ -12,7 +12,7 @@ plot_height=float(sys.argv[4])
 
 
 # this list contains the possible MIS stages that can be plotted right now
-mis_options = ['MIS_1-2', 'MIS_3-4', 'MIS_5_a_d', 'MIS_5e', 'MIS_1-6' ]
+mis_options = ['MIS_1-2', 'MIS_3-4', 'MIS_5_a_d', 'MIS_5e', 'MIS_1-6', 'MIS_1-15' ]
 
 col_names = ["sample_code", "latitude", "longitude", "median_age", "age_uncertainty", "indicator_type", "rsl", "rsl_upper", "rsl_lower", "references"]
 
@@ -27,12 +27,14 @@ stage_3_4 = False
 stage_5_a_d = False
 stage_5e = False
 stage_1_6 = False
+stage_1_15 = False
 
 stage_1_2_data = []
 stage_3_4_data = []
 stage_5_a_d_data = []
 stage_5e_data = []
 stage_1_6_data = []
+stage_1_15_data = []
 
 
 
@@ -43,6 +45,10 @@ for index, row in data_list.iterrows():
 	if row['median_age'] <=180000.0: 
 		stage_1_6 = True
 		stage_1_6_data.append(row)
+
+	if row['median_age'] <=500000.0: 
+		stage_1_15 = True
+		stage_1_15_data.append(row)
 
 
 	if row['median_age'] <=10000.0: 
@@ -178,6 +184,18 @@ elif mis == "MIS_1-6":
 		age_subtick=5
 
 		selected_data = stage_1_6_data.copy()			
+		data_found = True
+
+elif mis == "MIS_1-15":
+
+	if stage_1_15:
+
+		min_time=0
+		max_time=500
+		age_tick=50
+		age_subtick=10
+
+		selected_data = stage_1_15_data.copy()			
 		data_found = True
 
 else:

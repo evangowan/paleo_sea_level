@@ -275,35 +275,39 @@ END_CAT
 
 		# create statistics table
 
-		if [ -z "${six_models}" ]
+		r_var=" p{3cm} r r r r r r"
+
+		line1="& \tiny $(awk '{if (NR == 1) print $1}' temp/reference_model.txt) "
+
+		line2="& $(awk '{if (NR == 1) print $2}' temp/reference_model.txt) "
+
+		line1a=$( echo ${line1} | sed 's/_/\\textunderscore{}/g')
+
+		if [ -n "${six_models}" ]
 		then
 
-			r_var=" p{3cm} r r r r r r"
+        # need to split into two tables
 
-			line1="& \tiny $(awk '{if (NR == 1) print $1}' temp/reference_model.txt) "
+			r_var_a=" p{1.75cm}  r r r r r r r"
 
-			line2="& $(awk '{if (NR == 1) print $2}' temp/reference_model.txt) "
+			line3="&  \tiny $(awk '{if (NR == 1) print $1}' ${six_models})  & \tiny $(awk '{if (NR == 2) print $1}' ${six_models})  & \tiny $(awk '{if (NR == 3) print $1}' ${six_models})  & \tiny $(awk '{if (NR == 4) print $1}' ${six_models})   & \tiny $(awk '{if (NR == 5) print $1}' ${six_models})   & \tiny $(awk '{if (NR == 6) print $1}' ${six_models})"
 
-		else
+		line4="& $(awk '{if (NR == 1) print $2}' ${six_models})  & $(awk '{if (NR == 2) print $2}' ${six_models})  & $(awk '{if (NR == 3) print $2}' ${six_models})  & $(awk '{if (NR == 4) print $2}' ${six_models})   & $(awk '{if (NR == 5) print $2}' ${six_models})   & $(awk '{if (NR == 6) print $2}' ${six_models})"
 
-			r_var=" p{1.75cm} r r r r r r r r r r r r"
-
-			line1="& \tiny $(awk '{if (NR == 1) print $1}' temp/reference_model.txt) & \tiny $(awk '{if (NR == 1) print $1}' ${six_models})  & \tiny $(awk '{if (NR == 2) print $1}' ${six_models})  & \tiny $(awk '{if (NR == 3) print $1}' ${six_models})  & \tiny $(awk '{if (NR == 4) print $1}' ${six_models})   & \tiny $(awk '{if (NR == 5) print $1}' ${six_models})   & \tiny $(awk '{if (NR == 6) print $1}' ${six_models})"
-
-		line2="& $(awk '{if (NR == 1) print $2}' temp/reference_model.txt) & $(awk '{if (NR == 1) print $2}' ${six_models})  & $(awk '{if (NR == 2) print $2}' ${six_models})  & $(awk '{if (NR == 3) print $2}' ${six_models})  & $(awk '{if (NR == 4) print $2}' ${six_models})   & $(awk '{if (NR == 5) print $2}' ${six_models})   & $(awk '{if (NR == 6) print $2}' ${six_models})"
+		line3a=$( echo ${line3} | sed 's/_/\\textunderscore{}/g')
 		fi
 
 
 
 
 
-		line1a=$( echo ${line1} | sed 's/_/\\textunderscore{}/g')
+
 
 #
 		cat << END_CAT > temp/table.tex
 
 \begin{table}[h!]
-\caption{Number of data points and model scores for ${subregion_space} }
+\caption{Number of data points and the model scores for the reference model for ${subregion_space} }
 
 \begin{scriptsize}
 
@@ -316,23 +320,13 @@ Location & number & marine & terrestrial & index & marine ${line1a} \\\\
 END_CAT
 
 
-			# do               dummy lines to preserve syntax highlighting
-			# done             dummy lines to preserve syntax highlighting
-
-		if [ -z "${six_models}" ]
-		then
-
 			awk '{sum2 += $2; sum3 += $3; sum4 += $4; sum5 += $5; sum6 += $6; sum7 += $7; } END {print "Total & ", sum2, "& ", sum3, "& ", sum4, "& ", sum5, "& ", sum6, "& ", sum7, "\\\\" }' temp/subregion_temp/${subregion}_${MIS}.txt | sed 's/_/ /g' >> temp/table.tex
 
 			awk '{print $1, "& ", $2, "& ", $3, "& ", $4, "& ", $5, "& ", $6, "& ", $7,  "\\\\"}'  temp/subregion_temp/${subregion}_${MIS}.txt | sed 's/_/ /g' >> temp/table.tex
 
-		else
+			# do               dummy lines to preserve syntax highlighting
+			# done             dummy lines to preserve syntax highlighting
 
-			awk '{sum2 += $2; sum3 += $3; sum4 += $4; sum5 += $5; sum6 += $6; sum7 += $7; sum8 += $8; sum9 += $9; sum10 += $10; sum11 += $11; sum12 += $12; sum13 += $13; } END {print "Total & ", sum2, "& ", sum3, "& ", sum4, "& ", sum5, "& ", sum6, "& ", sum7, "& ", sum8, "& ", sum9, "& ", sum10, "& ", sum11, "& ", sum12, "& ", sum13, "\\\\" }' temp/subregion_temp/${subregion}_${MIS}.txt | sed 's/_/ /g' >> temp/table.tex
-
-			awk '{print $1, "& ", $2, "& ", $3, "& ", $4, "& ", $5, "& ", $6, "& ", $7, "& ", $8, "& ", $9, "& ", $10, "& ", $11, "& ", $12, "& ", $13, "\\\\"}'  temp/subregion_temp/${subregion}_${MIS}.txt | sed 's/_/ /g' >> temp/table.tex
-
-		fi
 
 		cat << END_CAT >> temp/table.tex
 
@@ -344,6 +338,45 @@ END_CAT
 
 
 END_CAT
+
+
+		if [ -n "${six_models}" ]
+		then
+
+
+		cat << END_CAT >> temp/table.tex
+
+\begin{table}[h!]
+\caption{The model scores of the six model for ${subregion_space} }
+
+\begin{scriptsize}
+
+\begin{tabularx}{\textwidth}{ ${r_var_a} }
+\hline
+Location & number  ${line3a} \\\\
+ & data  ${line4} \\\\
+\hline
+
+END_CAT
+
+
+			awk '{sum2 += $2; sum3 += $8; sum4 += $9; sum5 += $10; sum6 += $11; sum7 += $12; sum8 += $13} END {print "Total & ", sum2, "& ", sum3, "& ", sum4, "& ", sum5, "& ", sum6, "& ", sum7,   "& ", sum8, "\\\\" }' temp/subregion_temp/${subregion}_${MIS}.txt | sed 's/_/ /g' >> temp/table.tex
+
+			awk '{print $1, "& ", $2, "& ", $8, "& ", $9, "& ", $10, "& ", $11, "& ", $12, "& ", $13, "\\\\"}'  temp/subregion_temp/${subregion}_${MIS}.txt | sed 's/_/ /g' >> temp/table.tex
+
+		cat << END_CAT >> temp/table.tex
+
+\hline
+
+\end{tabularx}
+\end{scriptsize}
+\end{table}
+
+
+END_CAT
+
+		fi
+
 
 		cat temp/table.tex >> statistics_tex/summary.tex
 

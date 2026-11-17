@@ -36,7 +36,7 @@ Virolahti	Gulfs_Of_Riga_-_Finland	Virolahti
 Vyborgsky_District	Gulfs_Of_Riga_-_Finland	Vyborgsky_District		
 West_Gulf_Of_Riga	Gulfs_Of_Riga_-_Finland	West_Gulf_Of_Riga		
 Borgarfjordur	Iceland	Borgarfjordur	Borgarfjörður	Borgarfj\366r\360ur
-Breidafjodur	Iceland	Breidafjodur	Breiðafjöður	Brei\360afj\366\360ur
+Breidafjordur	Iceland	Breidafjordur	Breiðafjörður	Brei\360afj\366r\360ur
 Djupivogur	Iceland	Djupivogur	Djúpivogur	Dj\372pivogur
 Hunafloi	Iceland	Hunafloi	Húnaflói	H\372nafl\363i
 Husavik	Iceland	Husavik	Húsavík	H\372sav\355k
